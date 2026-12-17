@@ -1475,6 +1475,28 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
 [data-view="grading-mvp"] .mvp-proto figcaption { margin-top: 10px; }
 @media (max-width: 700px) { [data-view="grading-mvp"] .mvp-out-row { grid-template-columns: 1fr; } [data-view="grading-mvp"] .mvp-proto { max-width: 260px; } }
 /* END GRADING MVP */
+.two-callouts .defend { align-content: start; }
+#ai-toolkit-s2 .dk h3.skill-name { font-size: 21px; line-height: 1.3; }
+.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.skill-text { display: grid; gap: 20px; max-width: 40em; }
+.skill-text .mini-label { margin: 0 0 6px; }
+.skill-text p { margin: 0; }
+.skill-row .paper, .skill-row .dshot { margin: 0; }
+@media (max-width: 760px) { .skill-row { grid-template-columns: minmax(0, 1fr); } }
+#ai-toolkit-s2 .numbered4 li { border: 0; padding: 0; background: none; box-shadow: none; }
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plain-list li { margin: 0; padding: 0; }
+.plain-list li::before { content: none; }
+[data-view="ai-toolkit"] .dk .phase { padding-bottom: 13px; }
+[data-view="ai-toolkit"] .dk .phase:last-child { padding-bottom: 0; }
+[data-view="ai-toolkit"] .dk .phase-cont { border-top: 0; padding-top: 0; }
+[data-view="ai-toolkit"] .dk .phase-cont > .step-body { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 0; }
+.tpl .pages { gap: 4px 0; margin: 2px 0 4px; }
+.tpl .pages span { padding: 0; }
+.tpl .pages span + span::before { content: "→"; margin: 0 8px; color: var(--muted); }
+.touch-stack img { border: 1px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.cs-hero + .cs-more { padding-top: 0; }
+.skill-text p + p { margin-top: var(--space-para); }
 </style>
 
 <!-- BEGIN MVP SPRITE -->
@@ -2050,13 +2072,13 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
       <h1>Making project decisions easier to find and follow</h1>
       <div class="cs-body">
         <div class="story-text">
-        <p>Every project kept coming back to the same four questions: what was decided, who decided it, why, and what's still open. The answers existed, but they were spread across Slack, meetings, email and docs, so I'd ask around and piece the timeline together by hand.</p>
+        <p>I kept coming back to the same 4 questions on every project. The answers were scattered across Slack, meeting notes, email and docs, so I had to ask around and piece together the timeline by hand.</p>
         <p>When Claude could reach our internal tools, I built skills for my own workflow. They pull context from Slack, Zoom, Outlook and Google Drive into the design brief format the team already reads, separate confirmed decisions from open ones, flag related work, and link back to sources so people can check them.</p>
         
       </div>
         <dl class="facts">
         <div><dt class="label">Role</dt><dd>Solo: concept, design and build</dd></div>
-        <div><dt class="label">Team</dt><dd>Just me, tested with about six designers</dd></div>
+        <div><dt class="label">Team</dt><dd>Just me, tested with about 6 designers</dd></div>
         <div><dt class="label">Built with</dt><dd>Claude</dd></div>
         <div><dt class="label">Status</dt><dd>In internal use</dd></div>
       </dl>
@@ -2105,24 +2127,26 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
     </div>
 
       </div></div></div></section>
-      <section class="cs-sec" id="ai-workflows-c1"><h2 class="label">Requirements</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
-    <h2>What would make this useful to the whole team?</h2>
+      <section class="cs-sec" id="ai-workflows-c1"><h2 class="label">Challenges</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
+    <h2>How could the whole team benefit if only I could run the assistant?</h2>
+    <div class="lede-side">
     <p class="lede">With a limited AI budget, I was the one running the assistant. Most teammates didn’t have an agent set up, so the output needed to be useful on its own.</p>
-    <span class="label req-label">What the output needed to do</span>
+    <div class="credit"><span class="big">$150</span><div><b>Monthly AI usage credit</b><span>Billed by use, so every retrieval and summary drew on a limited budget.</span></div></div>
+    </div>
+
+      </div></div></div></section>
+      <section class="cs-sec" id="ai-workflows-dec"><h2 class="label">Decisions</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
+    <h2>How did I make the assistant’s work useful to the whole team?</h2>
+    <h3 class="sub-head">I kept the familiar brief editable in Google Docs</h3>
+    <p class="section-text">I chose an editable Google Doc in the team’s existing design-brief format, so teammates could find answers, correct mistakes, and add context without an agent of their own.</p>
+    <span class="label req-label">Requirements I set for the brief</span>
     <div class="columns3">
       <div class="dbox"><h3>Readable without AI</h3><p>A finished document, not something you have to query to understand.</p></div>
       <div class="dbox"><h3>In a format the team knows</h3><p>The existing design-brief template, already expected at kickoff and handoff, so people know where to look.</p></div>
       <div class="dbox"><h3>Easy to correct</h3><p>A doc anyone can edit, so the team can fix or add context the AI missed.</p></div>
     </div>
-    <div class="defend req-choice"><h3>Why I chose a shared document</h3><p>I chose an editable Google Doc in the team’s existing design-brief format, so teammates could find answers, correct mistakes, and add context without an agent of their own.</p></div>
-
-      </div></div></div></section>
-      <section class="cs-sec" id="ai-workflows-s3b"><h2 class="label">Efficiency and reuse</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
-    <h2>How could the team stay informed without repeating the work?</h2>
-    <div class="lede-side">
-    <p class="lede">I chose scheduled updates to a shared brief so the team could reuse the same summary instead of generating it for every question. The tradeoff was freshness: the brief could fall behind between updates.</p>
-    <div class="credit"><span class="big">$150</span><div><b>Monthly AI usage credit</b><span>Billed by use, so every retrieval and summary drew on a limited budget.</span></div></div>
-    </div>
+    <h3 class="sub-head" id="ai-workflows-s3b">I scheduled updates and accepted some lag</h3>
+    <p class="section-text">I chose scheduled updates to a shared brief so the team could reuse the same summary instead of generating it for every question. The tradeoff was freshness: the brief could fall behind between updates.</p>
     <div class="budget3">
       
       <figure class="options">
@@ -2140,10 +2164,9 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
       </figure>
     </div>
 
-      </div></div></div></section>
-      <section class="cs-sec" id="ai-workflows-s5"><h2 class="label">Review workflow</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
-    <h2>What does the assistant do, and what do I control?</h2>
-    <p class="lede">The assistant gathers the project history. In my setup, it doesn’t write into the shared document on its own: I review its findings privately, fill in missing context, and tell it what to update.</p>
+      
+    <h3 class="sub-head" id="ai-workflows-s5">I review decisions before the assistant updates the brief</h3>
+    <p class="section-text">The assistant gathers the project history. In my setup, it doesn’t write into the shared document on its own: I review its findings privately, fill in missing context, and tell it what to update.</p>
     <ol class="steps4" aria-label="Review workflow in four steps">
       <li><span class="label">Step 1</span><b>Gather the context</b><p>The assistant searches project conversations and documents, then lists confirmed decisions, pending items, and questions.</p></li>
       <li class="mine"><span class="label">Step 2 · My role</span><b>Review and clarify</b><p>I check the findings and answer its questions. Sometimes I add context from a conversation or follow-up it couldn’t access.</p></li>
@@ -2151,7 +2174,6 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
       <li><span class="label">Step 4</span><b>Write into the shared brief</b><p>The assistant applies the update to the specified section, where teammates can read and edit it.</p></li>
     </ol>
     <p>The assistant separates explicit decisions from pending discussions. When sources conflict or information is missing, it asks me to clarify rather than treating the summary as complete.</p>
-    <p>Testing also showed me that an updated brief can still look out of date: one contained October decisions but displayed an August update date. Checking the document’s freshness remains part of my review.</p>
     <p class="quietline">Sources it can search: Slack, Zoom, Outlook, Google Drive, Figma, company search and the internal research library.</p>
 
     <h3 class="subhead">An example shared brief</h3>
@@ -2268,10 +2290,9 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
       </div>
     </div>
 
-      </div></div></div></section>
-            <section class="cs-sec" id="ai-workflows-c5"><h2 class="label">Personalization</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
-    <h2>Could someone else use this in their own workflow?</h2>
-    <p class="lede">As I started sharing the skills, I realized other teams would bring different projects, templates, and ways of working. I kept those preferences separate from the shared skills, so people could use the same capabilities with their own context.</p>
+      
+    <h3 class="sub-head" id="ai-workflows-c5">I kept personal preferences separate from shared skills</h3>
+    <p class="section-text">As I started sharing the skills, I realized other teams would bring different projects, templates, and ways of working. I kept those preferences separate from the shared skills, so people could use the same capabilities with their own context.</p>
     <figure class="pers" aria-label="Assistant: shared skills and personal context and preferences">
       <span class="pers-title">Assistant</span>
       <div class="pers-row">
@@ -2291,30 +2312,25 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
     </figure>
     <p class="inpractice">A learning skill saves corrections and preferences from our conversations in readable, editable files, so they can guide future work. Saved preferences include which actions happen automatically and which need my approval. The shared skills can be passed along, while each person’s context and preferences stay their own.</p>
 
+      
       </div></div></div></section>
       <section class="cs-sec" id="ai-workflows-s8"><h2 class="label">Outcome</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
     <h2>What changed when people started using it?</h2>
     <div class="impact2">
-      <div class="metric"><span class="big">~90% less time</span><span class="what">Gathering project context and summarizing decisions.</span><span class="dscope">Initial testing and feedback from my immediate team. Varies by person.</span></div>
+      <div class="metric"><span class="big">~90%</span><span class="what">Less time gathering context and summarizing decisions.</span><span class="dscope">Initial testing and feedback from my immediate team. Varies by person.</span></div>
       <div class="story">
-        <p>A colleague generated a project summary directly in her Figma file and said it worked beautifully. She was also surprised it surfaced relevant projects alongside her own. Then she asked whether it could summarize a single section instead of the whole file. I suggested she try, and it worked.</p>
-        <p>Her experiment showed that the skill could adapt to how she organized her work, without needing a separate version built for her.</p>
+        <h3 class="subhead">What it caught early</h3>
+        <p>The assistant surfaced adjacent use cases that didn’t follow an existing content framework, giving the team a chance to decide whether to align or make an exception. It also highlighted a timing dependency between two workstreams, prompting a conversation before either blocked the other.</p>
       </div>
-    </div>
-    <div class="caught">
-      <h3 class="subhead">What it caught early</h3>
-      <p>The assistant surfaced adjacent use cases that didn’t follow an existing content framework, giving the team a chance to decide whether to align or make an exception. It also highlighted a timing dependency between two workstreams, prompting a conversation before either blocked the other.</p>
     </div>
 
       </div></div></div></section>
       <section class="cs-sec" id="ai-workflows-s9"><h2 class="label">What I learned</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
     <h2>What did I learn, and what would I improve next?</h2>
-    <p class="lede">Getting the skills to work in my setup was only the beginning. Sharing them showed me how much the experience depends on getting started, fitting someone’s workflow, and knowing when information needs checking.</p>
-    <div class="columns4">
-      <div class="dbox"><h3>Getting set up</h3><p>Agent setup is still a hurdle for many designers. I'm considering setup links and tips for using our internal agent to troubleshoot.</p></div>
-      <div class="dbox"><h3>More formats</h3><p>Testing how the skills behave with other teams' formats and setups.</p></div>
-      <div class="dbox"><h3>Freshness</h3><p>Finding a cheap way to spot changes, without monitoring every discussion or spending the budget on work nobody asked for.</p></div>
-      <div class="dbox"><h3>Incomplete sources</h3><p>Some decisions happen in conversations the assistant can't see, so the brief still depends on people adding them.</p></div>
+    <p class="lede">Sharing the skills and testing them outside my own setup exposed assumptions I’d made about how other people would get started. It also showed how easily a small detail could make a brief look out of date.</p>
+    <div class="columns3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div class="dbox"><h3>Setup got in the way</h3><p>When I shared the skills, many designers struggled to set up an agent. I’m considering including setup links and tips for using our internal agent to troubleshoot.</p></div>
+      <div class="dbox"><h3>The update date fell behind the decisions</h3><p>During testing, a brief included October decisions but still showed August as its last update, so I now check the date during review. Next, I’d look for a low-cost way to flag changes without monitoring every discussion or spending credits on updates nobody requested.</p></div>
     </div>
 
       </div></div></div></section>
@@ -2444,7 +2460,7 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
       <li><span class="when">Stage 2 · Mid 2026</span><b>Agent-assisted</b><span class="sub">AI skills that work on the Figma file</span>
         <div class="weight" role="img" aria-label="Figma still leads, the agent does more"><span class="fig" style="flex:6"></span><span class="code" style="flex:4"></span></div>
         <p>MCP connected AI to our design system, but designers and engineers still worked in Figma, so the agent works on the Figma file.</p></li>
-      <li><span class="when">Stage 3 · Now</span><b>Code-led</b><span class="sub">Designing in code with coded templates</span>
+      <li><span class="when">Stage 3 · Transitioning</span><b>Code-led</b><span class="sub">Designing in code with coded templates</span>
         <div class="weight" role="img" aria-label="Mostly code, Figma as reference"><span class="fig" style="flex:1.5"></span><span class="code" style="flex:8.5"></span></div>
         <p>AI got good at designing with the design system, so I built reusable templates in code for the screens I design most.</p></li>
     </ol>
@@ -2520,79 +2536,65 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
     </div></div>
 
     <div class="phase" id="s2-built" data-step><h3 class="step-label">What I built</h3><div class="step-body">
-      <p class="step-lead">Four skills that take on the slow, easy-to-skip parts of the Figma workflow.</p>
-      <div class="skills2">
-        <ul class="skill-list">
-          <li><b>Design preflight</b> Checks the handoff file against the team's standards and writes an audit into Figma.</li>
-          <li><b>Accessibility audit</b> Checks screens against the accessibility standard and marks the ones that fail.</li>
-          <li><b>Project summary</b> Gathers a project's sources and fills the file's summary board.</li>
-          <li><b>Mock updates</b> Updates titles, prices, dates and images across screens for every touchpoint at once.</li>
-        </ul>
-        <figure class="dshot"><img src="images/deck/ai-design-skills.webp" alt="GitHub repository of AI design skills for Claude Code and Cursor"><figcaption>The skills repository, shared with design teams.</figcaption></figure>
-      </div>
-      <div class="closer-intro">
-        <h4 class="sub-head">A closer look at two of them</h4>
-        <p>Design preflight and the accessibility audit get more detail below because they change <em>when</em> quality gets checked: before engineering sees the file, not after. The other two save time on work designers already do. Here's the gap these two close.</p>
-        <div class="before-after">
-          <div><span class="ba-label">What designers were expected to do before handoff</span><ol><li>Work through a preflight checklist by hand: edge cases, dark mode, every screen size</li><li>Bring designs to accessibility office hours</li></ol></div>
-          <span class="ba-arrow" aria-hidden="true">→</span>
-          <div class="ba-real"><span class="ba-label">What actually happened</span><ul><li>Some designers skipped office hours, so issues reached engineering unreviewed</li><li>Engineers ended up working out details like screen-reader order themselves</li></ul></div>
-        </div>
-      </div>
+      <p class="step-lead">I built 4 Claude skills that let an AI agent work directly on Figma files.</p>
+      <figure class="dshot"><img src="images/deck/ai-design-skills.webp" alt="GitHub repository of AI design skills for Claude Code and Cursor"><figcaption>The skills repository, shared with design teams.</figcaption></figure>
+      
     </div></div>
 
     <div class="phase phase-cont"><div class="step-body">
-    <h4 class="sub-head"><span class="sub-num">Closer look 1 of 2</span>Design preflight: an audit written into the design file</h4>
-    <p class="beat-sub">Given a Figma link, the agent reads the file and its docs, runs every check (accessibility included) and writes the results into Figma.</p>
-    <div class="sample">
-      <div class="paper report" tabindex="0" aria-label="Sample preflight audit, fictional">
-        <span class="doc-type">Design preflight · audit result</span>
-        <div class="tally"><span class="st pass">8 Pass</span><span class="st na">6 N/A</span><span class="st part">23 Partial</span><span class="st fail">0 Fail</span></div>
-        <h4>Design standards</h4>
-        <div class="chk"><span class="st pass">Pass</span><b>Design system components</b><p>Every screen uses library components and variables; no detached instances found.</p></div>
-        <div class="chk"><span class="st part">Partial</span><b>Responsive and native sizes</b><p>Desktop and iOS sizes are present; no Android layout yet. See preflight [2].</p></div>
-        <h4>Requirements and research</h4>
-        <div class="chk"><span class="st pass">Pass</span><b>Solution addresses the problem</b><p>The flow covers the scenarios listed in the requirements doc.</p></div>
-        <div class="chk"><span class="st part">Partial</span><b>Problem informed by research</b><p>The brief links research, but no findings are cited. See preflight [4].</p></div>
-        <h4>Content and stakeholders</h4>
-        <div class="chk"><span class="st na">N/A</span><b>Dedicated content designer</b><p>None assigned on this project; content review is handled by the product team.</p></div>
-        <div class="chk"><span class="st part">Partial</span><b>Content review</b><p>Fee wording has policy implications; no record of a content review yet. See preflight [5].</p></div>
-        <h4>Accessibility</h4>
-        <div class="chk"><span class="st pass">Pass</span><b>Color</b><p>Status and alerts include text, so nothing relies on color alone.</p></div>
-        <div class="chk"><span class="st part">Partial</span><b>Headings</b><p>Two title styles look like headings but aren't marked with heading levels. See preflight [6].</p></div>
-        <div class="chk"><span class="st na">N/A</span><b>Reduced motion</b><p>This page has no animation.</p></div>
-        <h4>Development</h4>
-        <div class="chk"><span class="st part">Partial</span><b>Ready for dev</b><p>The handoff page exists, but the dev-ready flag isn't set. See preflight [11].</p></div>
-        <p class="doc-foot">Fictional sample · not a real project</p>
-      </div>
-      <div class="sample-side">
+    <h3 class="sub-head skill-name">Design preflight</h3>
+    
+    <div class="skill-row">
+    <div class="skill-text">
+      <div><h5 class="mini-label">The problem</h5><p>Before handoff, designers had to check edge cases, dark mode, and every screen size by hand. The checklist was slow to work through and easy to skip, so gaps reached engineering.</p></div>
+      <div><h5 class="mini-label">What it does</h5><p>Given a Figma link, the agent reads the file and linked documents, runs every check including accessibility, and writes an audit in Figma with a status and reason for each check. It can also adjust existing designs or add new ones to close clear gaps.</p></div>
+      <div>
         <span class="label">What I designed into the audit</span>
-        <ul class="contains">
+        <ul class="plain-list">
           <li><b>A status on every check</b>, Pass, Partial, N/A or Fail, so the designer sees the state of the whole file at a glance</li>
           <li><b>A reason with every status</b>, taken from the file and its linked docs, so nobody has to trust a bare verdict</li>
           <li><b>Judgment calls go to comments pinned on the design</b>, where the designer decides</li>
           <li><b>N/A comes with its reason</b>, so nothing looks skipped</li>
         </ul>
-        <p class="disclaimer">This sample shows the structure and the kinds of checks in a preflight audit. It uses a fictional project. The real output works on internal files, so it isn't shown.</p>
       </div>
+    </div>
+    <figure class="dshot"><img src="images/preflight-audit.webp" alt="Design preflight audit result in Figma: a tally of 8 Pass, 6 N/A and 23 Partial, then the Design Standards checks, each with a status and the reason for it" loading="lazy"><figcaption>Part of a real preflight audit, written into the Figma file.</figcaption></figure>
     </div>
     </div></div>
 
     <div class="phase phase-cont"><div class="step-body">
-    <h4 class="sub-head"><span class="sub-num">Closer look 2 of 2</span>Both audits: keeping them trustworthy</h4>
-    <p class="section-text">Around the skills, I built the harness that makes their output reliable: the standard they check against, the context they read, and when they hand a decision back to the designer.</p>
-    <div class="two-lists wide-right">
-      <div><h5 class="mini-label">Fix what's clear-cut, leave judgment calls to the designer</h5>
-        <ul class="lead-list"><li><b>Fixes it:</b> clear-cut, mechanical gaps, like missing screen-reader order labels</li><li><b>Marks it:</b> labels the screens that fail, so they're easy to find</li><li><b>Comments on it:</b> anything that needs judgment becomes a Figma comment. The designer replies, and the agent resolves it.</li></ul></div>
-      <figure class="dshot comment-shot"><img src="images/deck/agent-comment.webp?v=2" alt="A Figma comment left by the accessibility audit on a product page: heading levels, with a question for the designer about which title should be the H2"><figcaption>A comment the agent left on a live product page, posted through my Figma account.</figcaption></figure>
+    <h3 class="sub-head skill-name">Accessibility audit</h3>
+    
+    <div class="skill-row">
+    <div class="skill-text">
+      <div><h5 class="mini-label">The problem</h5><p>Designers were expected to bring their work to accessibility office hours, but some skipped the review. Engineers had to work out details like screen-reader order themselves.</p></div>
+      <div><h5 class="mini-label">What it does</h5><p>The agent checks screens against the company’s accessibility standard and fixes straightforward issues like missing screen-reader order labels. It leaves judgment calls as Figma comments for the designer to answer.</p></div>
+      <div><h5 class="mini-label">Approach</h5>
+        <ul class="plain-list"><li><b>Start from proven work:</b> built on existing accessibility skills instead of from scratch.</li><li><b>Ground it in the standard:</b> checks against the company accessibility standard.</li><li><b>Check it and tune it:</b> spot-checked against manual reviews, and adjusted when it missed issues or flagged false ones.</li><li><b>Experts keep the final say:</b> fewer issues need escalating; the accessibility team still reviews what matters.</li></ul></div>
+      <div><h5 class="mini-label">2 actions, based on confidence</h5>
+        <ul class="plain-list"><li><b>Fixes it:</b> clear-cut, mechanical gaps, like missing screen-reader order labels</li><li><b>Comments on it:</b> anything that needs judgment becomes a Figma comment. The designer replies, and the agent resolves it.</li></ul></div>
     </div>
-    <h5 class="mini-label">Make the audit right, not just confident</h5>
-    <ol class="numbered4">
-      <li><b>Start from proven work</b><span>Built on existing accessibility skills instead of from scratch.</span></li>
-      <li><b>Ground it in the standard</b><span>Checks against the company accessibility standard.</span></li>
-      <li><b>Check it and tune it</b><span>Spot-checked against manual reviews, and adjusted when it missed issues or flagged false ones.</span></li>
-      <li><b>Experts keep the final say</b><span>Fewer issues need escalating; the accessibility team still reviews what matters.</span></li>
-    </ol>
+    <figure class="dshot comment-shot"><img src="images/deck/agent-comment.webp?v=2" alt="A Figma comment left by the accessibility audit on a product page: heading levels, with a question for the designer about which title should be the H2"><figcaption>A comment the agent left on a live product page, posted through my Figma account.</figcaption></figure>
+    </div>
+    </div></div>
+
+    <div class="phase phase-cont"><div class="step-body">
+    <h3 class="sub-head skill-name">Project summary</h3>
+    <div class="skill-row">
+    <div class="skill-text">
+      <div><h5 class="mini-label">The problem</h5><p>Getting up to speed meant digging through the PRD, tickets, and other documents. Even the PRD could leave out dependencies on other projects or work happening in parallel.</p></div>
+      <div><h5 class="mini-label">What it does</h5><p>The agent gathers project sources and fills in the Figma summary board with owners, documentation links, the problem, jobs to be done, principles, the current experience, possible solutions, and key dates. It can also flag dependencies and parallel initiatives missing from the PRD.</p> <p>In a test with another file, it used my team’s template, and there was no standard template across the organization. So I changed it to ask which template to use, with mine as a fallback.</p></div><div><h5 class="mini-label">How a colleague used it</h5><p>A colleague generated a project summary directly in her Figma file and said it worked beautifully. She was also surprised it surfaced relevant projects alongside her own. Then she asked whether it could summarize a single section instead of the whole file. I suggested she try, and it worked.</p><p>Her experiment showed that the skill could adapt to how she organized her work, without needing a separate version built for her.</p></div>
+    </div>
+    <figure class="dshot"><img src="images/project-summary-blur.webp?v=4" alt="A project summary board in Figma filled in by the skill: context, jobs to be done, principles, current experience and a dated list of forums, with project details blurred" loading="lazy"><figcaption>A summary board the skill filled in. Project details are blurred.</figcaption></figure>
+    </div>
+    </div></div>
+
+    <div class="phase phase-cont"><div class="step-body">
+    <h3 class="sub-head skill-name">Mock updates</h3>
+    <div class="skill-text">
+      <div><h5 class="mini-label">The problem</h5><p>Updating titles, prices, dates, and images by hand across every touchpoint took too long. Using Figma’s AI for those edits ate into its limited credits.</p></div>
+      <div><h5 class="mini-label">What it does</h5><p>The agent updates those details across all screens for every touchpoint at once, without leaning on Figma’s AI credits.</p></div>
+    </div>
     </div></div>
 
     <div class="phase" id="s2-outcome" data-step><h3 class="step-label">Outcome</h3><div class="step-body">
@@ -2607,7 +2609,7 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
     </div></div>
   
       </div></div></div></section>
-      <section class="cs-sec" id="ai-toolkit-s3"><h2 class="label">Stage 3 · Now · My own use so far</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
+      <section class="cs-sec" id="ai-toolkit-s3"><h2 class="label">Stage 3 · Transitioning · My own use so far</h2><div class="sec-body dk"><div class="slide"><div class="wrap">
     <div class="stage-head2">
       <h2 class="stage-title"><span class="stage-name">Code-led</span> — When AI learned the design system, templates in code</h2></div>
 
@@ -2680,7 +2682,7 @@ figcaption { font-family: var(--f-mono); font-size: 0.8125rem; color: var(--mute
     </div>
   
       <div class="learned-more" style="margin-top:64px;display:grid;gap:inherit;row-gap:inherit;min-width:0">
-    <h2>With more budget, I'd move from using AI to delegating to it</h2>
+    <h2 id="ai-toolkit-f1">With more budget, I'd move from using AI to delegating to it</h2>
     <p class="lede">Today I start every task myself and watch it run, because each run costs credits. With more budget, I'd set up automation and delegation.</p>
     <ol class="dd-cols">
       <li><b>Decide</b><p class="dd-what">Define the outcome and what "done" looks like before AI starts.</p><p class="dd-me">The preflight checks become the definition of a ready handoff file, and the service library defines what every new service needs.</p></li>
